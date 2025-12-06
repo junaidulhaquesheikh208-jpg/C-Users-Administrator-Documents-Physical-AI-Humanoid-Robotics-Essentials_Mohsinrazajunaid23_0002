@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: ai-book-assistant-backend
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_PATH
+        value: /app
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: BACKEND_URL
+        sync: false
+
+web:
+  - name: ai-book-assistant-frontend
+    plan: free
+    region: oregon
+    repo: https://github.com/your-username/your-repo-name  # Replace with your actual repo
+    framework: docusaurus
+    branch: main
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+      - key: BACKEND_URL
+        sync: false

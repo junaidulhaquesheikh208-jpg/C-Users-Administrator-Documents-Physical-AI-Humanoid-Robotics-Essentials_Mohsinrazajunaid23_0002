@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "name": "ai-book-assistant-frontend",
+  "framework": "docusaurus",
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "build"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "env": {
+    "BACKEND_URL": "$BACKEND_URL"
+  }
+}
